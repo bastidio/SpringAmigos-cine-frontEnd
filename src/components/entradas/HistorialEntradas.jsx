@@ -26,6 +26,29 @@ const estaCaducada = (entrada, ahora) => {
   return fin < ahora;
 };
 
+// Junta las entradas de una misma compra (ordenId) para la misma función (película, sala y horario).
+const agruparEntradas = (entradas) => {
+  const grupos = [];
+  entradas.forEach((entrada) => {
+    const clave = entrada.ordenId + '|' + entrada.pelicula + '|' + entrada.sala + '|' + entrada.horario;
+    let grupo = grupos.find((g) => g.clave === clave);
+    if (!grupo) {
+      grupo = {
+        clave,
+        ordenId: entrada.ordenId,
+        pelicula: entrada.pelicula,
+        sala: entrada.sala,
+        horario: entrada.horario,
+        entradas: [],
+      };
+      grupos.push(grupo);
+    }
+    grupo.entradas.push(entrada);
+  });
+  grupos.forEach((grupo) => grupo.entradas.sort((a, b) => a.fila - b.fila || a.numero - b.numero));
+  return grupos;
+};
+
 const HistorialEntradas = () => {
   const dispatch = useDispatch();
   const { misEntradas: entradas, misEntradasEstado, error } = useSelector((state) => state.ordenes);
@@ -129,10 +152,10 @@ const HistorialEntradas = () => {
               </p>
 
               <div className="entradas__grilla">
-                {visibles.map((entrada) => (
+                {agruparEntradas(visibles).map((grupo) => (
                   <EntradaCard
-                    key={entrada.id}
-                    entrada={entrada}
+                    key={grupo.clave}
+                    grupo={grupo}
                     formatearFecha={formatoFecha}
                     formatearMoneda={moneda}
                   />

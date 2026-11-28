@@ -76,6 +76,61 @@
   margin-bottom: 16px;
 }
 
+.entrada-card__etiquetas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Distintivo "3 entradas" de los grupos */
+.entrada-card__cantidad {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background-color: var(--elevado);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--morado-texto);
+}
+
+/* Varias entradas de la misma compra: dos tarjetas detrás, un poco más angostas y corridas hacia abajo, que asoman solo por el borde inferior. */
+.entrada-pila {
+  position: relative;
+  isolation: isolate;
+}
+
+.entrada-pila > .entrada-card {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.entrada-pila::before,
+.entrada-pila::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  border-radius: 12px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+}
+
+.entrada-pila::before {
+  left: 8px;
+  right: 8px;
+  bottom: -6px;
+  z-index: 0;
+  filter: brightness(0.85);
+}
+
+.entrada-pila::after {
+  left: 16px;
+  right: 16px;
+  bottom: -12px;
+  z-index: -1;
+  filter: brightness(0.7);
+}
+
 .entrada-card__horario {
   font-size: 12px;
   color: var(--texto-suave);
