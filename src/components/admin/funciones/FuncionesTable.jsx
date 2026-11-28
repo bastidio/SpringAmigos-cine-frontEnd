@@ -1,5 +1,12 @@
 import BotonAccion from '../ui/BotonAccion';
 
+const formatoHorario = (horario) => {
+  if (!horario) return '';
+  const dia = horario.slice(8, 10) + '/' + horario.slice(5, 7) + '/' + horario.slice(0, 4);
+  const hora = horario.slice(11, 16);
+  return dia + ' ' + hora;
+};
+
 const FuncionesTable = ({ funciones, onEditar, onEliminar }) => {
   if (funciones.length === 0) {
     return (
@@ -31,7 +38,7 @@ const FuncionesTable = ({ funciones, onEditar, onEliminar }) => {
               <td><strong>{f.pelicula?.titulo || 'N/A'}</strong></td>
               <td>{f.sala?.nombre || 'N/A'}</td>
               {}
-              <td>{f.horario ? f.horario.replace('T', ' ') : ''}</td>
+              <td>{formatoHorario(f.horario)}</td>
               <td>{f.idioma}</td>
               <td>{f.formato}</td>
               <td>${f.precio_base}</td>
