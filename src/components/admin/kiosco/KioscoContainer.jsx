@@ -129,7 +129,7 @@ const AdminKioscoView = () => {
 
       <AdminModal isOpen={modalAbierto} onClose={cerrarModal} titulo={productoEditando ? 'Editar Producto' : 'Nuevo Producto'}>
         {errorGuardar && (
-          <p role="alert" className="pagina_mensaje pagina_mensaje--error">{errorGuardar}</p>
+          <p role="alert" className="pagina_mensaje pagina_mensaje--error mb-4">{errorGuardar}</p>
         )}
         <KioscoForm 
           productoAEditar={productoEditando} 

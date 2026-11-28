@@ -103,7 +103,7 @@ const PeliculasContainer = () => {
         titulo={peliculaEditando ? 'Editar Película' : 'Nueva Película'}
       >
         {errorGuardar && (
-          <p role="alert" className="pagina_mensaje pagina_mensaje--error">{errorGuardar}</p>
+          <p role="alert" className="pagina_mensaje pagina_mensaje--error mb-4">{errorGuardar}</p>
         )}
         <PeliculasForm
           peliculaAEditar={peliculaEditando}

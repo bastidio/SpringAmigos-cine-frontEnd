@@ -159,7 +159,7 @@ const FuncionesContainer = () => {
 
       <AdminModal isOpen={modalAbierto} onClose={cerrarModal} titulo={funcionEditando ? 'Editar Función' : 'Nueva Función'}>
         {errorGuardar && (
-          <p role="alert" className="pagina_mensaje pagina_mensaje--error">{errorGuardar}</p>
+          <p role="alert" className="pagina_mensaje pagina_mensaje--error mb-4">{errorGuardar}</p>
         )}
         <FuncionesForm
           funcionAEditar={funcionEditando}

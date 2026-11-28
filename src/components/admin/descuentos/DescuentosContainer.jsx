@@ -85,7 +85,7 @@ const DescuentosContainer = () => {
 
       <AdminModal isOpen={modalAbierto} onClose={cerrarModal} titulo={descuentoEditando ? 'Editar Código' : 'Nuevo Código'}>
         {errorGuardar && (
-          <p role="alert" className="pagina_mensaje pagina_mensaje--error">{errorGuardar}</p>
+          <p role="alert" className="pagina_mensaje pagina_mensaje--error mb-4">{errorGuardar}</p>
         )}
         <DescuentosForm
           descuentoAEditar={descuentoEditando}
