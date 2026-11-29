@@ -54,12 +54,9 @@ const PeliculaList = () => {
     return <p className="pagina_mensaje">Todavía no hay películas en cartelera.</p>;
   }
 
-  
-  
   const clasificaciones = [...new Set(peliculas.map((p) => p.clasificacion))];
   const idiomas = [...new Set(peliculas.map((p) => p.idioma))];
 
-  
   const visibles = peliculas.filter((p) => {
     if (clasificacion !== 'Todos' && p.clasificacion !== clasificacion) {
       return false;

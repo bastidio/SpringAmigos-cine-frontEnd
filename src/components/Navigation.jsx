@@ -4,18 +4,10 @@ import logo from '../assets/lumiere-logo.svg';
 import logotipo from '../assets/lumiere-logotipo.png';
 import './Navigation.css';
 
-
-
-
-
-
 const Navigation = ({ haySesion, esAdmin, perfil, carrito }) => {
-  
-  
   const location = useLocation();
   const navigate = useNavigate();
 
-  
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   const handleIngresar = () => {
@@ -26,7 +18,6 @@ const Navigation = ({ haySesion, esAdmin, perfil, carrito }) => {
     setMenuAbierto(!menuAbierto);
   };
 
-  
   const cerrarMenu = () => {
     setMenuAbierto(false);
   };
@@ -81,7 +72,6 @@ const Navigation = ({ haySesion, esAdmin, perfil, carrito }) => {
             >
               Kiosco
             </Link>
-            {}
             {esAdmin && (
               <Link to="/admin/dashboard" className="nav_link">
                 Panel admin

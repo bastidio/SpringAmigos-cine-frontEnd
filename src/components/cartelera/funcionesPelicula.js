@@ -22,7 +22,7 @@ export const disponibilidad = (funcion) => {
   return { nivel: 'alta', texto: 'Disponibilidad alta' };
 };
 
-export const funcionesFuturas =(funciones, peliculaId, ahora) =>
+export const funcionesFuturas = (funciones, peliculaId, ahora) =>
   funciones.filter((f) => f.pelicula.id === peliculaId && new Date(f.horario) > ahora);
 
 // Las 3 próximas funciones de una película, ya listas para mostrar en la tarjeta.

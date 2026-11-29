@@ -1,11 +1,6 @@
-
-
-
-
 .detalle {
   position: relative;
 }
-
 
 .detalle_fondo {
   position: relative;
@@ -31,7 +26,6 @@
   inset: 0;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--fondo) 30%, transparent) 0%, var(--fondo) 100%);
 }
-
 
 .detalle_volver {
   position: absolute;
@@ -160,7 +154,6 @@
   color: var(--texto-suave);
 }
 
-
 .detalle_separador {
   height: 1px;
   border: none;
@@ -170,6 +163,8 @@
 }
 
 .detalle_funciones-titulo {
+  /* Al bajar hasta las funciones, deja lugar para la barra de navegación fija */
+  scroll-margin-top: 88px;
   font-family: var(--titulos);
   font-size: 24px;
   font-weight: 700;
@@ -220,8 +215,6 @@
 .detalle_contenido > .pagina_mensaje {
   padding-bottom: 64px;
 }
-
-
 
 .funcion-card {
   display: block;

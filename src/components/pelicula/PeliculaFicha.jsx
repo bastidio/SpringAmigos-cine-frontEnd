@@ -1,6 +1,5 @@
 import FavoritoBoton from '../cartelera/FavoritoBoton';
 
-
 const PeliculaFicha = ({ pelicula }) => {
   return (
     <div className="detalle_ficha">

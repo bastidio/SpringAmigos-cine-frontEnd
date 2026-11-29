@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 import IconoButaca from '../cartelera/IconoButaca';
 
-
-
-
 const FuncionCard = ({ id, horario, sala, idioma, formato, precio_base, disponibilidad }) => {
-
-
   const hora = horario.slice(11, 16);
 
   const contenido = (

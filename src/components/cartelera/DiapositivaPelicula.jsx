@@ -43,7 +43,6 @@ const DiapositivaPelicula = ({
         </Link>
       )}
 
-
       <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[var(--fondo)]/95 via-[var(--fondo)]/60 to-[var(--fondo)]/20" />
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[var(--fondo)] to-transparent to-40%" />
 

@@ -2,21 +2,15 @@ import { useEffect, useState } from 'react';
 import DiapositivaPelicula from './DiapositivaPelicula';
 import CarruselControles from './CarruselControles';
 
-
 const INTERVALO_MS = 6000;
-
 
 const CarruselDestacadas = ({ peliculas }) => {
   const [indice, setIndice] = useState(0);
-  
+
   const [pausado, setPausado] = useState(false);
 
   const cantidad = peliculas.length;
 
-  
-  
-  
-  
   useEffect(() => {
     if (pausado || cantidad <= 1) return;
 
@@ -24,8 +18,6 @@ const CarruselDestacadas = ({ peliculas }) => {
       setIndice((indice + 1) % cantidad);
     }, INTERVALO_MS);
 
-    
-    
     return () => clearTimeout(temporizador);
   }, [indice, pausado, cantidad]);
 
