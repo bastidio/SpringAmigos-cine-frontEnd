@@ -1,6 +1,3 @@
-
-
-
 const CategoriaTabs = ({ categorias, seleccionada, cambiar }) => {
   return (
     <div className="kiosco_tabs">

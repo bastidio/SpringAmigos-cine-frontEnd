@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-
 const ProductoCard = ({
   nombre,
   descripcion,
@@ -14,14 +13,11 @@ const ProductoCard = ({
   onAgregar,
   onCambiarCantidad,
 }) => {
-  
   const [imagenFallo, setImagenFallo] = useState(false);
 
-  
   const tieneDescuento = descuento > 0;
   const precioFinal = tieneDescuento ? precio - (precio * descuento) / 100 : precio;
 
-  
   const formato = { maximumFractionDigits: 2 };
 
   return (
