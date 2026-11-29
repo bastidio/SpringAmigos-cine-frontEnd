@@ -21,8 +21,8 @@ const PanelDetalleOrden = ({ orden }) => {
       </h4>
       
       <ul className="panel-detalle-lista">
-        {orden.items?.map((item, index) => (
-          <li key={index} className="panel-detalle-item">
+        {orden.items?.map((item) => (
+          <li key={item.producto.id} className="panel-detalle-item">
             <div>
               <strong>{item.cantidad}x {item.producto?.nombre}</strong>
               <div className="detalle-item-precio">${item.precio_unitario} c/u</div>
