@@ -35,7 +35,6 @@ const CarruselControles = ({ cantidad, indice, onAnterior, onSiguiente, onIrA })
         </button>
       </div>
 
-      {}
       <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2">
         {Array.from({ length: cantidad }, (_, posicion) => (
           <button

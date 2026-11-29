@@ -1,7 +1,3 @@
-
-
-
-
 const Filtro = ({ etiqueta, valor, opciones, cambiar }) => {
   return (
     <select

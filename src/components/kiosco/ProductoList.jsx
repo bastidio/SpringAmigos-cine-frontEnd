@@ -63,14 +63,10 @@ const ProductoList = () => {
     );
   };
 
-  
-  
-  
   // Solo se piden si todavía no están.
   useEffect(() => {
     if (itemsEstado === 'inicial' && error === null) dispatch(fetchProductos());
   }, [dispatch, itemsEstado, error]);
-
 
   if (itemsEstado === 'cargando' && productos.length === 0) {
     return <p className="pagina_mensaje">Cargando kiosco...</p>;
@@ -84,12 +80,8 @@ const ProductoList = () => {
     );
   }
 
-  
-  
   const categorias = [...new Set(productos.map((p) => p.categoria.nombre))];
 
-  
-  
   const visibles = productos.filter((p) => {
     return categoria === 'Todo' || p.categoria.nombre === categoria;
   });

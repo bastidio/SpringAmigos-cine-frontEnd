@@ -1,6 +1,5 @@
-
 import './tema.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchPerfil, cerrarSesion as cerrarSesionStore } from './redux/usuarioSlice';
@@ -28,30 +27,22 @@ import AdminKioscoView from './views/admin/AdminKioscoView';
 import AdminOrdenesView from './views/admin/AdminOrdenesView';
 import AdminDescuentosView from './views/admin/AdminDescuentosView';
 
-
-
-
-
-
-
-
-
 function App() {
   // El usuario (token y rol) vive en Redux: ver src/redux/usuarioSlice.js
   const { token, rol } = useSelector((state) => state.usuario);
   const dispatch = useDispatch();
-  
-  
+
   const [carritoAbierto, setCarritoAbierto] = useState(false);
   // Carrito y favoritos viven en Redux: ver src/redux/carritoSlice.js y favoritosSlice.js
   const { carrito, vencimiento } = useSelector((state) => state.carrito);
   const navigate = useNavigate();
-  const location = useLocation(); 
+  const location = useLocation();
 
-  // Cada página nueva arranca arriba. Con hash la página hace su propio scroll.
+  // Cada página nueva arranca arriba: se lleva a la vista el div vacío que está al principio de la app (sin usar window). Con hash la página hace su propio scroll.
+  const inicioRef = useRef(null);
   useEffect(() => {
-    if (location.hash !== '') return;
-    window.scrollTo(0, 0);
+    if (location.hash !== '' || inicioRef.current === null) return;
+    inicioRef.current.scrollIntoView();
   }, [location.pathname, location.hash]);
 
   const cantidadVisible = (carrito?.items ?? []).reduce(
@@ -61,7 +52,6 @@ function App() {
 
   const esAdmin = rol === 'ADMIN';
 
-  
   const cerrarSesion = () => {
     dispatch(cerrarSesionStore());
     dispatch(limpiarCarrito());
@@ -97,7 +87,6 @@ function App() {
     navigate('/mis-entradas');
   };
 
-  
   const alternarCarrito = () => {
     if (token === '') {
       navigate('/login');
@@ -110,18 +99,13 @@ function App() {
     setCarritoAbierto(false);
   };
 
-  
   const navegarDesdeCarrito = (destino) => {
     setCarritoAbierto(false);
     navigate(destino);
   };
 
-  
   const esRutaAdmin = location.pathname.startsWith('/admin');
 
-  
-  
-  
   let rutaAdmin;
   if (token === '') {
     rutaAdmin = <Navigate to="/login" replace />;
@@ -135,7 +119,7 @@ function App() {
 
   return (
     <>
-      {}
+      <div ref={inicioRef} />
       {!esRutaAdmin && (
         <Navigation
           haySesion={token !== ''}
@@ -160,7 +144,6 @@ function App() {
         <Route path="/kiosco" element={<Kiosco haySesion={token !== ''} irA={navigate} />} />
         <Route path="/login" element={<Login />} />
 
-        {}
         <Route
           path="/carrito"
           element={
@@ -176,7 +159,7 @@ function App() {
           path="/mis-entradas"
           element={token !== '' ? <MisEntradas /> : <Navigate to="/login" replace />}
         />
-        
+
         <Route
           path="/admin"
           element={rutaAdmin}

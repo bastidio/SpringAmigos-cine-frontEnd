@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchPelicula, fetchFunciones } from '../../redux/carteleraSlice';
@@ -8,11 +8,7 @@ import IconoButaca from '../cartelera/IconoButaca';
 import { funcionesFuturas, disponibilidad } from '../cartelera/funcionesPelicula';
 import './Detalle.css';
 
-
-
 const PeliculaDetalle = () => {
-  
-  
   const { id } = useParams();
   const irAFunciones = useLocation().hash === '#funciones';
 
@@ -34,21 +30,16 @@ const PeliculaDetalle = () => {
 
   const cargandoFunciones = funcionesEstado === 'cargando' && funciones.length === 0;
 
+  // Referencia al título "Funciones disponibles": React nos da el elemento sin buscarlo a mano en el DOM.
+  const funcionesRef = useRef(null);
+
+  // Si llegó desde "Ver funciones" (#funciones), cuando ya cargó todo baja hasta las funciones.
   const listo = !loading && !cargandoFunciones && error === null && peliculaCargada;
   useEffect(() => {
-    if (!irAFunciones || !listo) return;
-    const titulo = document.getElementById('funciones');
-    if (titulo === null) return;
-    let distancia = 0;
-    let elemento = titulo;
-    while (elemento !== null) {
-      distancia += elemento.offsetTop;
-      elemento = elemento.offsetParent;
-    }
-    window.scrollTo(0, distancia - 88);
+    if (!irAFunciones || !listo || funcionesRef.current === null) return;
+    funcionesRef.current.scrollIntoView();
   }, [irAFunciones, listo]);
 
-  
   if (error !== null) {
     return (
       <p className="pagina_mensaje pagina_mensaje--error">
@@ -84,14 +75,9 @@ const PeliculaDetalle = () => {
     );
   }
 
-  
-  
-  
   const funcionesDeLaPelicula = funcionesFuturas(funciones, pelicula.id, ahora)
     .sort((a, b) => (a.horario > b.horario ? 1 : -1));
 
-  
-  
   const dias = [...new Set(funcionesDeLaPelicula.map((funcion) => funcion.horario.slice(0, 10)))];
 
   return (
@@ -102,7 +88,6 @@ const PeliculaDetalle = () => {
         )}
       </div>
 
-      {}
       <Link to="/" className="detalle_volver">
         ← Volver a la cartelera
       </Link>
@@ -113,7 +98,7 @@ const PeliculaDetalle = () => {
         <hr className="detalle_separador" />
 
         <div className="detalle_funciones-encabezado">
-          <h2 id="funciones" className="detalle_funciones-titulo">Funciones disponibles</h2>
+          <h2 ref={funcionesRef} className="detalle_funciones-titulo">Funciones disponibles</h2>
           <p className="detalle_referencia">
             <span className="detalle_referencia-item"><IconoButaca nivel="alta" /> Alta</span>
             <span className="detalle_referencia-item"><IconoButaca nivel="media" /> Media</span>
@@ -126,7 +111,6 @@ const PeliculaDetalle = () => {
         )}
 
         {dias.map((dia) => {
-          
           const funcionesDelDia = funcionesDeLaPelicula.filter(
             (funcion) => funcion.horario.slice(0, 10) === dia,
           );
