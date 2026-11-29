@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { mensajeDeError } from "./mensajeDeError";
+import { mensajeDeError, SIN_CONEXION } from "./mensajeDeError";
 import { cerrarSesion } from "./usuarioSlice";
 
 const URL_PELICULAS = "/peliculas";
@@ -155,6 +155,8 @@ const carteleraSlice = createSlice({
     funcionesEstado: "inicial",
     loading: true,
     error: null,
+    guardando: false,
+    errorGuardar: null,
     errorFunciones: null,
   },
   reducers: {},
@@ -196,17 +198,47 @@ const carteleraSlice = createSlice({
         state.loading = false;
         state.error = "No se pudo cargar la película.";
       })
+      .addCase(createPelicula.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(createPelicula.fulfilled, (state, action) => {
+        state.guardando = false;
         state.todasPeliculas = [...state.todasPeliculas, action.payload];
         state.peliculasEstado = "inicial";
       })
+      .addCase(createPelicula.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(updatePelicula.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(updatePelicula.fulfilled, (state, action) => {
+        state.guardando = false;
         reemplazar(state.todasPeliculas, action.payload);
         reemplazar(state.peliculas, action.payload);
       })
+      .addCase(updatePelicula.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(deletePelicula.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(deletePelicula.fulfilled, (state, action) => {
+        state.guardando = false;
         state.todasPeliculas = state.todasPeliculas.filter((p) => p.id !== action.payload);
         state.peliculas = state.peliculas.filter((p) => p.id !== action.payload);
+      })
+      .addCase(deletePelicula.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       })
       .addCase(fetchFunciones.pending, (state) => {
         state.funcionesEstado = "cargando";
@@ -220,17 +252,53 @@ const carteleraSlice = createSlice({
         state.funcionesEstado = "inicial";
         state.errorFunciones = "No se pudieron cargar las funciones.";
       })
+      .addCase(fetchFuncion.pending, (state) => {
+        state.funcionCarrito = null;
+      })
       .addCase(fetchFuncion.fulfilled, (state, action) => {
         state.funcionCarrito = action.payload;
       })
+      .addCase(fetchFuncion.rejected, (state) => {
+        state.funcionCarrito = null;
+      })
+      .addCase(createFuncion.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(createFuncion.fulfilled, (state, action) => {
+        state.guardando = false;
         state.funciones = [...state.funciones, action.payload];
       })
+      .addCase(createFuncion.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(updateFuncion.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(updateFuncion.fulfilled, (state, action) => {
+        state.guardando = false;
         reemplazar(state.funciones, action.payload);
       })
+      .addCase(updateFuncion.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(deleteFuncion.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(deleteFuncion.fulfilled, (state, action) => {
+        state.guardando = false;
         state.funciones = state.funciones.filter((f) => f.id !== action.payload);
+      })
+      .addCase(deleteFuncion.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       })
       .addCase(fetchButacas.pending, (state) => {
         state.loading = true;

@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { mensajeDeError } from "./mensajeDeError";
+import { mensajeDeError, SIN_CONEXION } from "./mensajeDeError";
 
 const URL_SALAS = "/salas";
 const URL_ASIENTOS = "/asientos";
@@ -75,6 +75,8 @@ const salasSlice = createSlice({
     salasEstado: "inicial",
     asientosEstado: "inicial",
     error: null,
+    guardando: false,
+    errorGuardar: null,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -91,12 +93,32 @@ const salasSlice = createSlice({
         state.salasEstado = "inicial";
         state.error = "No se pudieron cargar las salas.";
       })
+      .addCase(createSala.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(createSala.fulfilled, (state, action) => {
+        state.guardando = false;
         state.items = [...state.items, action.payload];
       })
+      .addCase(createSala.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(updateSala.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(updateSala.fulfilled, (state, action) => {
+        state.guardando = false;
         const index = state.items.findIndex((sala) => sala.id === action.payload.id);
         if (index !== -1) state.items[index] = action.payload;
+      })
+      .addCase(updateSala.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       })
       .addCase(fetchAsientos.pending, (state) => {
         state.asientosEstado = "cargando";
@@ -110,11 +132,31 @@ const salasSlice = createSlice({
         state.asientosEstado = "inicial";
         state.error = "No se pudieron cargar los asientos.";
       })
+      .addCase(createAsiento.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(createAsiento.fulfilled, (state, action) => {
+        state.guardando = false;
         state.asientos = [...state.asientos, action.payload];
       })
+      .addCase(createAsiento.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(deleteAsiento.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(deleteAsiento.fulfilled, (state, action) => {
+        state.guardando = false;
         state.asientos = state.asientos.filter((asiento) => asiento.id !== action.payload);
+      })
+      .addCase(deleteAsiento.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       });
   },
 });

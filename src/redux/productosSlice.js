@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { mensajeDeError } from "./mensajeDeError";
+import { mensajeDeError, SIN_CONEXION } from "./mensajeDeError";
 import { cerrarSesion } from "./usuarioSlice";
 import { confirmarCompra } from "./ordenesSlice";
 
@@ -94,6 +94,8 @@ const productosSlice = createSlice({
     itemsEstado: "inicial",
     itemsAdminEstado: "inicial",
     error: null,
+    guardando: false,
+    errorGuardar: null,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -122,27 +124,77 @@ const productosSlice = createSlice({
         state.itemsAdminEstado = "inicial";
         state.error = "No se pudieron cargar los productos.";
       })
+      .addCase(createProducto.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(createProducto.fulfilled, (state, action) => {
+        state.guardando = false;
         state.itemsAdmin = [...state.itemsAdmin, action.payload];
         state.itemsEstado = "inicial";
       })
+      .addCase(createProducto.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(updateProducto.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(updateProducto.fulfilled, (state, action) => {
+        state.guardando = false;
         reemplazar(state.itemsAdmin, action.payload);
         reemplazar(state.items, action.payload);
+      })
+      .addCase(updateProducto.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(actualizarStock.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
       })
       .addCase(actualizarStock.fulfilled, (state, action) => {
+        state.guardando = false;
         reemplazar(state.itemsAdmin, action.payload);
         reemplazar(state.items, action.payload);
       })
+      .addCase(actualizarStock.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
+      .addCase(reactivarProducto.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(reactivarProducto.fulfilled, (state, action) => {
+        state.guardando = false;
         reemplazar(state.itemsAdmin, action.payload);
         state.itemsEstado = "inicial";
       })
+      .addCase(reactivarProducto.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
+      })
 
+      .addCase(deleteProducto.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(deleteProducto.fulfilled, (state, action) => {
+        state.guardando = false;
         const index = state.itemsAdmin.findIndex((p) => p.id === action.payload);
         if (index !== -1) state.itemsAdmin[index].activo = false;
         state.items = state.items.filter((p) => p.id !== action.payload);
+      })
+      .addCase(deleteProducto.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       })
       // Después de comprar, el stock puede haber cambiado. Se marca la lista como desactualizada y el kiosco la vuelve a pedir la próxima vez que se entra.
       .addCase(confirmarCompra.fulfilled, (state) => {

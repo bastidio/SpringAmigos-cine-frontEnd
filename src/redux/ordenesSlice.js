@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
-import { mensajeDeError } from "./mensajeDeError";
+import { mensajeDeError, SIN_CONEXION } from "./mensajeDeError";
 import { cerrarSesion } from "./usuarioSlice";
 
 export const fetchOrdenes = createAsyncThunk("ordenes/fetchOrdenes", async (sinDatos, { getState }) => {
@@ -40,6 +40,8 @@ const ordenesSlice = createSlice({
     itemsEstado: "inicial",
     misEntradasEstado: "inicial",
     error: null,
+    guardando: false,
+    errorGuardar: null,
   },
   reducers: {
     // Vuelve a "inicial" para que se pidan de nuevo
@@ -74,10 +76,20 @@ const ordenesSlice = createSlice({
         state.misEntradasEstado = "inicial";
         state.error = "No se pudieron cargar tus entradas.";
       })
+      .addCase(confirmarCompra.pending, (state) => {
+        state.guardando = true;
+        state.errorGuardar = null;
+      })
       .addCase(confirmarCompra.fulfilled, (state, action) => {
+        state.guardando = false;
         state.ultimaOrden = action.payload;
         state.misEntradasEstado = "inicial";
         state.itemsEstado = "inicial";
+      })
+      .addCase(confirmarCompra.rejected, (state, action) => {
+        state.guardando = false;
+        state.errorGuardar = SIN_CONEXION;
+        if (action.payload) state.errorGuardar = action.payload;
       })
       // Al cerrar sesión se vacían las órdenes
       .addCase(cerrarSesion, (state) => {
